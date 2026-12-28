@@ -1,4 +1,3 @@
 build/
-inputs/
-tests/
+days/*/*.txt
 .session
