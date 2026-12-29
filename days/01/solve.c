@@ -14,45 +14,47 @@ void part1(char *input, char out[static 64])
 	if (!h)
 		return;
 
-	char *ptr = strtok(input, "\n");
 	long top_keys[3] = {0};
 	int top_vals[3] = {0};
-	while (ptr) {
-		long key = strtol(ptr, NULL, 10);
-		int *count = (int *)htable_get(h, &key);
+
+	char *end;
+	for (char *p = input;; p = end) {
+		long key = strtol(p, &end, 10);
+		if (end == p)
+			break;
+
+		int val = 1;
+		int *count = htable_get(h, &key);
 		if (count)
-			(*count)++;
-		else {
-			int one = 1;
-			htable_insert(h, &key, &one);
-		}
-		update_tops(top_keys, top_vals, key, count ? *count : 1, 3);
-		ptr = strtok(NULL, "\n");
+			val = ++(*count);
+		else
+			htable_insert(h, &key, &val);
+
+		update_tops(top_keys, top_vals, key, val, 3);
 	}
 
-	long r = top_keys[0] * top_keys[1] * top_keys[2];
-	sprintf(out, "%ld", r);
+	sprintf(out, "%ld", top_keys[0] * top_keys[1] * top_keys[2]);
 	htable_destroy(h);
 }
-
 void part2(char *input, char out[static 64])
 {
 	struct htable *h = htable_create(0x800, sizeof(long), sizeof(int), NULL, NULL);
 	if (!h)
 		return;
 
-	char *ptr = strtok(input, "\n");
+	char *end;
+	for (char *p = input;; p = end) {
+		long key = strtol(p, &end, 10);
+		if (end == p)
+			break;
 
-	while (ptr) {
-		long key = strtol(ptr, NULL, 10);
 		int *count = (int *)htable_get(h, &key);
 		if (count)
-			(*count)++;
+			++(*count);
 		else {
 			int one = 1;
 			htable_insert(h, &key, &one);
 		}
-		ptr = strtok(NULL, "\n");
 	}
 
 	long min_keys[3] = {0};
