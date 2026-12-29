@@ -1,5 +1,5 @@
 MODE   ?= debug
-CFLAGS := -std=c17 -Wall -Wextra -g -Icommon
+CFLAGS := -std=c23 -Wall -Wextra -g -Icommon
 ifeq ($(MODE),release)
 CFLAGS += -O2
 else
